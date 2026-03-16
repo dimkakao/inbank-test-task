@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Loan Decision API Tester</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap"
+          rel="stylesheet"/>
+    <link rel="stylesheet" href="css/style.css"/>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="card">
+    <div class="card-title">Endpoint</div>
+    <div class="endpoint-row">
+        <div class="method-badge">POST</div>
+        <input id="api-url" type="text" value="http://localhost:8080/api/loans" readonly/>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title">Request Body</div>
+    <div class="field">
+        <label>Personal Code</label>
+        <input id="personalCode" type="text" placeholder="e.g. 49002010976" maxlength="11" minlength="11"/>
+        <div class="quick-codes">
+            Examples:
+            <button onclick="setCode('49002010965')">Debt</button>
+            <button onclick="setCode('49002010976')">Seg 1 (×100)</button>
+            <button onclick="setCode('49002010987')">Seg 2 (×300)</button>
+            <button onclick="setCode('49002010998')">Seg 3 (×1000)</button>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>Loan Amount <span>2000 – 10000</span></label>
+        <input id="loanAmount" type="number" min="2000" max="10000" placeholder="e.g. 6500"/>
+    </div>
+
+    <div class="field">
+        <label>Loan Period (months) <span>12 – 60</span></label>
+        <input id="loanPeriod" type="number" min="12" max="60" placeholder="e.g. 20"/>
+    </div>
+
+    <div id="validation-error" class="validation-error" style="display:none"></div>
+
+    <button id="submit-btn" onclick="sendRequest()" style="margin-top:20px">
+        <span class="label">SEND REQUEST</span>
+        <span class="spinner"></span>
+    </button>
+</div>
+
+<div class="card" id="response-section">
+    <div class="card-title">Response</div>
+    <div class="status-bar">
+        <div class="status-dot" id="status-dot"></div>
+        <div class="status-text" id="status-text"></div>
+        <div class="http-code" id="http-code"></div>
+    </div>
+    <pre id="json-output"></pre>
+</div>
+</body>
+</html>
